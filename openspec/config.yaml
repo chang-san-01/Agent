@@ -1,0 +1,36 @@
+schema: spec-driven
+skillsScope: project
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+context: |
+  Runtime: Node.js >= 22.20, ESM, zero runtime dependencies; tests use node:test (`npm test`).
+  Behavior lives in src/; behavior contracts live in openspec/specs/<capability>/spec.md.
+  Every task must be verifiable with `npm run verify` (tests + openspec validate --all --strict).
+  Implementation plans live in docs/superpowers/plans/; design docs in docs/superpowers/specs/.
+  Write artifacts in English (code identifiers stay in English).
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+rules:
+  proposal:
+    - State explicitly what is out of scope.
+  tasks:
+    - Every task must state how to verify completion (test, command, or observable behavior).
+    - Keep each task small enough to finish in one session.
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+operations:
+  apply:
+    guidance:
+      - Follow test-driven-development: write the failing test first, then the minimal implementation.
+      - Mark tasks in tasks.md as complete as you go and commit per task.
+      - Run `npm run verify` before finishing.
+  archive:
+    guidance:
+      - Confirm all tasks are checked and `npm run verify` passes before archiving.
+      - Summarize what changed in openspec/specs/ after archiving.

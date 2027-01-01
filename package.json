@@ -1,0 +1,22 @@
+{
+  "name": "my-first-project",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-coding project scaffold: harness + OpenSpec + Superpowers",
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "spec:validate": "openspec validate --all --strict",
+    "spec:list": "openspec list",
+    "spec:list-specs": "openspec list --specs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "@fission-ai/openspec": "^2.5.0"
+  }
+}
